@@ -88,6 +88,7 @@ def runExperiment():
     for sp in range(5):
         print(f'Selected Clients {sp}: {selected_clients[sp][:5]}')
     
+    num_pretrain_epochs = 0
     if cfg['server_pretrain'] == 1:
         if check_algorithm('flfl')  and cfg['data']['name'] == 'svhn':
             pretrain_iters = 2048
@@ -95,6 +96,9 @@ def runExperiment():
             num_pretrain_epochs = pretrain_iters // (num_iter_per_epoch * cfg['num_epochs'])
         elif check_algorithm('flfl') and cfg['data']['name'] == 'cifar10':
             num_pretrain_epochs = 10
+        else:
+            raise ValueError('No server pretraining schedule for algorithm {} on {}; set server_pretrain: 0 '
+                             'or add one'.format(cfg['control_ssl']['algorithm'], cfg['data']['name']))
 
     print(f'Server Pretrain: {num_pretrain_epochs}')
     for i in range(int(num_pretrain_epochs)):
