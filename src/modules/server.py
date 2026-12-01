@@ -106,10 +106,10 @@ class Server:
             valid_client_server = [self] + [client[i] for i in range(len(client)) if client[i].active]
             if len(valid_client_server) > 0:
                 # vanilla model aggregation from FedAvg, which is diferent from the orignal 
-                if cfg['control_fl']['use_fedavg'] == 1:
+                if cfg['use_fedavg'] == 1:
                     self.fedavg(valid_client_server)
                 else:
-                    self.semifl_avg(valid_client_server, parallel=True)
+                    self.semifl_avg(None, valid_client_server, parallel=True)
         for i in range(len(client)):
             client[i].active = False
         return
